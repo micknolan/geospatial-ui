@@ -65,6 +65,7 @@
       <!-- TABS -->
       <div class="tabs" role="tablist">
         <button type="button" role="tab" class="tab" [class.active]="tab() === 'results'" [attr.aria-selected]="tab() === 'results'" (click)="tab.set('results')">Results</button>
+        <button type="button" role="tab" class="tab" [class.active]="tab() === 'map'" [attr.aria-selected]="tab() === 'map'" (click)="tab.set('map')">Map</button>
         <button type="button" role="tab" class="tab" [class.active]="tab() === 'raw'" [attr.aria-selected]="tab() === 'raw'" (click)="tab.set('raw')">Raw JSON</button>
       </div>
 
@@ -230,6 +231,10 @@
               }
             }
           </section>
+        </div>
+      } @else if (tab() === 'map') {
+        <div class="map-pane">
+          <app-result-map [reference]="r.clientReference" />
         </div>
       } @else {
         <div class="raw">

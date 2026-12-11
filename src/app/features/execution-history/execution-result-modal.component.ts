@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { map, switchMap } from 'rxjs';
 import { Interaction, LayerAttributeValue, QueryResult } from '../../core/models/execution.model';
 import { ExecutionService } from '../../core/services/execution.service';
+import { ResultMapComponent } from '../../shared/components/result-map/result-map.component';
 import { StatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
 import { formatDuration } from '../../shared/util/format';
 
@@ -33,11 +34,12 @@ function formatDateValue(s: string): string {
  * Opened by the child route /execution-history/:reference. Master/detail: the queries that ran on the
  * left, the selected query's definition, relationship split and a paged, filterable interactions
  * table on the right. A single query can return thousands of interactions, so the table is paged and
- * rows only render their attributes when expanded.
+ * rows only render their attributes when expanded. The Map tab draws the result as map layers
+ * (ResultMapComponent); it is only created when opened, so OpenLayers costs nothing until then.
  */
 @Component({
   selector: 'app-execution-result-modal',
-  imports: [DecimalPipe, StatusBadgeComponent],
+  imports: [DecimalPipe, ResultMapComponent, StatusBadgeComponent],
   templateUrl: './execution-result-modal.component.html',
   styleUrl: './execution-result-modal.component.scss',
 })
@@ -56,7 +58,7 @@ export class ExecutionResultModalComponent {
     ),
   );
 
-  readonly tab = signal<'results' | 'raw'>('results');
+  readonly tab = signal<'results' | 'map' | 'raw'>('results');
   readonly selectedIndex = signal<number | null>(null);
   readonly relationship = signal<string | null>(null);
   readonly filterText = signal('');
